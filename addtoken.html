@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ajouter Mon Token</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #f0f0f0;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      background-color: #6200ea;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #3700b3;
+    }
+  </style>
+</head>
+<body>
+  <button onclick="addTokenToMetaMask()">Ajouter Walli à MetaMask</button>
+
+  <script>
+    async function addTokenToMetaMask() {
+      if (typeof window.ethereum !== 'undefined') {
+        try {
+          const wasAdded = await window.ethereum.request({
+            method: 'wallet_watchAsset',
+            params: {
+              type: 'ERC20',
+              options: {
+                address: '0xE2763722E05ad8Fba45413AdaBB00bb30AC7aB78', // Remplace par l'adresse de ton contrat
+                symbol: 'WLI4', // Ton symbole
+                decimals: 18, // Décimales
+                image: 'https://ipfs.io/ipfs/Qmai5c2c9xq9fQMqsdocJ4jaGHLuCgBa4hYHR3ASdDrMjz' // URL de ton logo
+              }
+            }
+          });
+          if (wasAdded) {
+            alert('Token ajouté à MetaMask !');
+          } else {
+            alert('Utilisateur a refusé l\'ajout.');
+          }
+        } catch (error) {
+          alert('Erreur : ' + error.message);
+        }
+      } else {
+        alert('Veuillez installer MetaMask !');
+      }
+    }
+  </script>
+</body>
+</html>
